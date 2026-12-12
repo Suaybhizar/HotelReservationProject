@@ -25,7 +25,7 @@ namespace RapidApiConsume.Controllers
                     RequestUri = new Uri($"https://booking-com.p.rapidapi.com/v1/hotels/locations?name={cityName}&locale=en-gb"),
                     Headers =
     {
-        { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "booking-com.p.rapidapi.com" },
     },
                 };
@@ -47,7 +47,7 @@ namespace RapidApiConsume.Controllers
                     RequestUri = new Uri("https://booking-com.p.rapidapi.com/v1/hotels/locations?name=paris&locale=en-gb"),
                     Headers =
     {
-        { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "booking-com.p.rapidapi.com" },
     },
                 };

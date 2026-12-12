@@ -22,7 +22,7 @@ namespace RapidApiConsume.Controllers
                     RequestUri = new Uri($"https://booking-com.p.rapidapi.com/v2/hotels/search?checkin_date=2023-03-24&checkout_date=2023-03-27&filter_by_currency=EUR&dest_id={cityID}&room_number=1&units=metric&dest_type=city&locale=en-gb&adults_number=2&order_by=popularity&page_number=0&children_number=2&include_adjacency=true&children_ages=5%2C0&categories_filter_ids=class%3A%3A2%2Cclass%3A%3A4%2Cfree_cancellation%3A%3A1"),
                     Headers =
     {
-        { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "booking-com.p.rapidapi.com" },
     },
                 };
@@ -43,7 +43,7 @@ namespace RapidApiConsume.Controllers
                     RequestUri = new Uri("https://booking-com.p.rapidapi.com/v2/hotels/search?checkin_date=2023-03-24&checkout_date=2023-03-27&filter_by_currency=EUR&dest_id=-1456928&room_number=1&units=metric&dest_type=city&locale=en-gb&adults_number=2&order_by=popularity&page_number=0&children_number=2&include_adjacency=true&children_ages=5%2C0&categories_filter_ids=class%3A%3A2%2Cclass%3A%3A4%2Cfree_cancellation%3A%3A1"),
                     Headers =
     {
-        { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "booking-com.p.rapidapi.com" },
     },
                 };

@@ -19,7 +19,7 @@ namespace HotelProject.WebUI.ViewComponents.Dashboard
                 RequestUri = new Uri("https://instagram-profile1.p.rapidapi.com/getprofileinfo/suaybhizar"),
                 Headers =
     {
-        { "X-RapidAPI-Key", "c49aaeca64msh9cb62cb11aa26efp18dfa1jsn6f80d5ae6627" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "instagram-profile1.p.rapidapi.com" },
     },
             };
@@ -40,7 +40,7 @@ namespace HotelProject.WebUI.ViewComponents.Dashboard
     //            RequestUri = new Uri("https://twitter32.p.rapidapi.com/getProfile?username=suaybhizar"),
     //            Headers =
     //{
-    //    { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+    //    { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
     //    { "X-RapidAPI-Host", "twitter32.p.rapidapi.com" },
     //},
     //        };
@@ -61,7 +61,7 @@ namespace HotelProject.WebUI.ViewComponents.Dashboard
     //            RequestUri = new Uri("https://linkedin-profiles1.p.rapidapi.com/extract?url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fsuayb-hizar-430630146%2F&html=1"),
     //            Headers =
     //{
-    //    { "X-RapidAPI-Key", "c49aaeca64msh9cb62cb11aa26efp18dfa1jsn6f80d5ae6627" },
+    //    { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
     //    { "X-RapidAPI-Host", "linkedin-profiles1.p.rapidapi.com" },
     //},
     //        };

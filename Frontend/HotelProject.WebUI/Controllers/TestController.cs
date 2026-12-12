@@ -22,7 +22,7 @@ namespace HotelProject.WebUI.Controllers
 				RequestUri = new Uri("https://instagram-profile1.p.rapidapi.com/getprofileinfo/didemgeziyor"),
 				Headers =
 	{
-		{ "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+		{ "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
 		{ "X-RapidAPI-Host", "instagram-profile1.p.rapidapi.com" },
 	},
 			};

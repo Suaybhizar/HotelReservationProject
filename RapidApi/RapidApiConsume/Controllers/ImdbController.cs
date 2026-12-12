@@ -21,7 +21,7 @@ namespace RapidApiConsume.Controllers
                 RequestUri = new Uri("https://imdb-top-100-movies.p.rapidapi.com/"),
                 Headers =
     {
-        { "X-RapidAPI-Key", "630ce9cc86msh271c60cffe62d5ep1b514djsn0fe292593744" },
+        { "X-RapidAPI-Key", System.Environment.GetEnvironmentVariable("RAPIDAPI_KEY") ?? "" },
         { "X-RapidAPI-Host", "imdb-top-100-movies.p.rapidapi.com" },
     },
             };

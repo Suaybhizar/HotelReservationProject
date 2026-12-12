@@ -22,7 +22,7 @@ namespace HotelProject.WebUI.Controllers
             MimeMessage mimeMessage = new MimeMessage();
           
             //kimden gönderilecek mail
-            MailboxAddress mailboxAddressFrom = new MailboxAddress("HotelierAdmin", "coders5858@gmail.com");
+            MailboxAddress mailboxAddressFrom = new MailboxAddress("HotelierAdmin", System.Environment.GetEnvironmentVariable("SMTP_USER") ?? "");
             mimeMessage.From.Add(mailboxAddressFrom);
 
             //kime gönderilecek
@@ -39,7 +39,7 @@ namespace HotelProject.WebUI.Controllers
 
             SmtpClient client = new SmtpClient();
             client.Connect("smtp.gmail.com", 587, false);
-            client.Authenticate("coders5858@gmail.com", "dzwvpbcdievicave");
+            client.Authenticate(System.Environment.GetEnvironmentVariable("SMTP_USER") ?? "", System.Environment.GetEnvironmentVariable("SMTP_PASSWORD") ?? "");
             client.Send(mimeMessage);
             client.Disconnect(true);
 
