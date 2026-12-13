@@ -4,9 +4,9 @@
 
 ### API tüketen, çok katmanlı ASP.NET Core otel yönetim uygulaması
 
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-5.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-10.0_LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![EF Core](https://img.shields.io/badge/EF_Core-5-68217A?style=for-the-badge&logo=dotnet&logoColor=white)
+![EF Core](https://img.shields.io/badge/EF_Core-10-68217A?style=for-the-badge&logo=dotnet&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
 ![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 ![RapidAPI](https://img.shields.io/badge/RapidAPI-0055DA?style=for-the-badge&logo=rapid&logoColor=white)
@@ -82,12 +82,12 @@ HotelReservationProject.sln
 
 | Alan | Teknolojiler |
 |---|---|
-| **Backend** | ASP.NET Core 5.0 Web API, C#, LINQ |
+| **Backend** | ASP.NET Core 10 (LTS) Web API, C#, LINQ |
 | **Mimari** | N-Tier (Entity / DataAccess / Business / DTO / API / UI), Generic Repository |
-| **Veri** | Entity Framework Core 5 (Code First), SQL Server |
+| **Veri** | Entity Framework Core 10 (Code First), SQL Server |
 | **Kimlik** | ASP.NET Core Identity, JWT Bearer |
 | **Doğrulama & Eşleme** | FluentValidation, AutoMapper |
-| **Entegrasyon** | RapidAPI (Booking.com, IMDb), MailKit / MimeKit |
+| **Entegrasyon** | RapidAPI (Booking.com, IMDb), MailKit 4 / MimeKit |
 | **Frontend** | ASP.NET Core MVC, Razor, ViewComponents, Bootstrap, jQuery |
 | **Dokümantasyon** | Swagger (Swashbuckle) |
 
@@ -103,9 +103,9 @@ https://github.com/Suaybhizar/HotelReservationProject/assets/76668077/651bd52c-6
 
 ### Gereksinimler
 
-- .NET 5 SDK (veya .NET 8 SDK — bkz. [Yol Haritası](#️-yol-haritası))
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (10.0.100 veya üzeri — `global.json` ile sabitlenmiştir)
 - SQL Server (Express yeterli)
-- Visual Studio 2019/2022
+- Visual Studio 2026 veya Visual Studio 2022 (17.14+), ya da JetBrains Rider
 
 ### Adımlar
 
@@ -132,6 +132,8 @@ setx SMTP_PASSWORD "gmail-uygulama-sifresi"
 setx RAPIDAPI_KEY "rapidapi-anahtariniz"
 ```
 
+> JWT örnek API'si (`WebApiJwt`) anahtarını `appsettings.json` içindeki `Jwt:Key` alanından okur. Kendi ortamınızda `Jwt__Key` ortam değişkeniyle en az 32 karakterlik bir anahtar verebilirsiniz.
+
 > 🔒 API anahtarları ve şifreler kaynak kodda tutulmaz. Gmail için normal şifre değil, [uygulama şifresi](https://support.google.com/accounts/answer/185833) kullanın.
 
 **4. Çalıştırın** — `HotelProject.WebApi` (http://localhost:3523) ve `HotelProject.WebUI` projelerini birlikte başlatın (*Configure Startup Projects → Multiple startup projects*).
@@ -140,7 +142,8 @@ setx RAPIDAPI_KEY "rapidapi-anahtariniz"
 
 ## 🗺️ Yol Haritası
 
-- [ ] .NET 5'ten **.NET 8 LTS**'e geçiş (.NET 5 desteği sona erdi)
+- [x] .NET 5'ten **.NET 10 LTS**'e geçiş (destek: Kasım 2028'e kadar)
+- [ ] AutoMapper 12'deki güvenlik uyarılarının giderilmesi
 - [ ] API adresinin ve bağlantı cümlesinin `appsettings.json`'a taşınması
 - [ ] Unit testler (xUnit)
 - [ ] Docker desteği
@@ -161,7 +164,7 @@ Bu proje Udemy'deki *ASP.NET Core API Consume & RapidAPI* eğitimi kapsamında g
 
 ## 🇬🇧 English
 
-**Hotelier** is a multi-layered hotel reservation system built with **ASP.NET Core 5**. A standalone REST API (N-Tier architecture, EF Core, SQL Server, Swagger) is consumed by an MVC frontend featuring ASP.NET Core Identity, role management, booking approval workflow, an admin dashboard, file uploads and e-mail sending via MailKit. Separate sample projects demonstrate **JWT** token generation and **RapidAPI** integrations (Booking.com, IMDb).
+**Hotelier** is a multi-layered hotel reservation system built with **ASP.NET Core 10 (LTS)**. A standalone REST API (N-Tier architecture, EF Core, SQL Server, Swagger) is consumed by an MVC frontend featuring ASP.NET Core Identity, role management, booking approval workflow, an admin dashboard, file uploads and e-mail sending via MailKit. Separate sample projects demonstrate **JWT** token generation and **RapidAPI** integrations (Booking.com, IMDb).
 
 **Run locally:** clone → set the connection string in `Context.cs` → `Update-Database` → set `SMTP_USER`, `SMTP_PASSWORD`, `RAPIDAPI_KEY` environment variables → start `HotelProject.WebApi` and `HotelProject.WebUI`.
 

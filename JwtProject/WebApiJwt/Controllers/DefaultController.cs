@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,16 +14,23 @@ namespace WebApiJwt.Controllers
     [ApiController]
     public class DefaultController : ControllerBase
     {
+        private readonly IConfiguration _configuration;
+
+        public DefaultController(IConfiguration configuration)
+        {
+            _configuration = configuration;
+        }
+
         [HttpGet("[action]")]
         public IActionResult TokenOlustur()
         {
-            return Ok(new CreateToken().TokenCreate());
+            return Ok(new CreateToken(_configuration).TokenCreate());
         }
 
         [HttpGet("[action]")]
         public IActionResult AdminTokenOlustur()
         {
-            return Ok(new CreateToken().TokenCreateAdmin());
+            return Ok(new CreateToken(_configuration).TokenCreateAdmin());
         }
 
         [Authorize]

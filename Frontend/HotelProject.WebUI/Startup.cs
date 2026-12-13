@@ -35,7 +35,8 @@ namespace HotelProject.WebUI
             services.AddHttpClient();
             services.AddTransient<IValidator<CreateGuestDto>, CreateGuestValidator>();
             services.AddTransient<IValidator<UpdateGuestDto>, UpdateGuestValidator>();
-            services.AddControllersWithViews().AddFluentValidation();
+            services.AddControllersWithViews();
+            services.AddFluentValidationAutoValidation();
             services.AddAutoMapper(typeof(Startup));
             services.AddMvc(config =>
             {

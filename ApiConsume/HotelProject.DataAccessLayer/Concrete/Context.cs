@@ -13,7 +13,7 @@ namespace HotelProject.DataAccessLayer.Concrete
     {
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("server=.\\SQLEXPRESS;initial catalog=HotelApiDb;integrated security=true");
+            optionsBuilder.UseSqlServer("server=.\\SQLEXPRESS;initial catalog=HotelApiDb;integrated security=true;TrustServerCertificate=True");
         }
         public DbSet<Room> Rooms { get; set; }
         public DbSet<Service> Services { get; set; }
