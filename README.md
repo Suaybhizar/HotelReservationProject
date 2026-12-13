@@ -105,7 +105,7 @@ https://github.com/Suaybhizar/HotelReservationProject/assets/76668077/651bd52c-6
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (10.0.100 veya üzeri — `global.json` ile sabitlenmiştir)
 - SQL Server (Express yeterli)
-- Visual Studio 2026 veya Visual Studio 2022 (17.14+), ya da JetBrains Rider
+- Visual Studio 2026 (18.0+) — Visual Studio 2022, `net10.0` hedefini desteklemez. Alternatif: JetBrains Rider veya VS Code + C# Dev Kit
 
 ### Adımlar
 
